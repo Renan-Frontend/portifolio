@@ -20,11 +20,6 @@ const CV_INTRO = [
   "Quero entrar em um time em que eu continue construindo software, aprenda com IA na prática e evolua em produtos reais.",
 ];
 
-/** Preview visual do currículo (imagem fornecida — não recriar o conteúdo). */
-const CV_PREVIEW_SRC = publicUrl("cv/curriculo-preview.png");
-const CV_PREVIEW_ALT =
-  "Prévia do currículo de Renan Naves — Desenvolvedor de Software";
-
 /** PDF completo para download. */
 const CV_PDF_HREF = publicUrl("cv/renan-naves.pdf");
 
@@ -41,7 +36,7 @@ const CV_CONTACTS = [
   },
   {
     id: "whatsapp",
-    label: "Celular/Whatsapp",
+    label: "Celular/WhatsApp",
     value: "+55 (62) 98294-1455",
     href: "https://wa.me/5562982941455",
     external: true,
@@ -157,40 +152,12 @@ function CurriculumContacts({ open }: { open: boolean }) {
   );
 }
 
-/** Bloco com a imagem do currículo (object-contain, borda discreta). */
-function CurriculumPreview() {
-  return (
-    <figure className="mx-auto flex w-full min-w-0 max-w-full flex-col">
-      <div className="mb-2.5 flex min-w-0 items-end justify-between gap-3 md:mb-3">
-        <h3 className="text-base font-semibold tracking-wide text-white md:text-lg">
-          Meu currículo
-        </h3>
-        <p className="shrink-0 text-xs tracking-wide text-neutral-500 md:text-sm">
-          Documento profissional
-        </p>
-      </div>
-
-      <div className="overflow-hidden rounded-xl border border-purple-300/25 bg-white shadow-[0_0_0_1px_rgb(168_85_247_/_0.18),0_18px_40px_-20px_rgb(0_0_0_/_0.85)]">
-        <img
-          src={CV_PREVIEW_SRC}
-          alt={CV_PREVIEW_ALT}
-          width={905}
-          height={734}
-          decoding="async"
-          className="mx-auto block h-auto max-h-[min(62dvh,34rem)] w-full max-w-full object-contain object-top md:max-h-[min(68dvh,38rem)]"
-        />
-      </div>
-      <figcaption className="sr-only">Prévia visual do currículo em PDF</figcaption>
-    </figure>
-  );
-}
-
 // =============================================================================
 // COMPONENTE
 // =============================================================================
 
 /**
- * Página Currículo em duas colunas no desktop (texto | imagem).
+ * Página Currículo com apresentação, download do PDF e contato.
  * “Entrar em contato” revela Email, WhatsApp, LinkedIn e GitHub.
  */
 function CurriculumPage({ onBack, onAbout }: CurriculumPageProps) {
@@ -228,88 +195,28 @@ function CurriculumPage({ onBack, onAbout }: CurriculumPageProps) {
       </h1>
 
       <section className="about-layout relative z-10 mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 flex-col justify-start px-5 pb-6 pt-[clamp(4.25rem,11vw,5.75rem)] min-[390px]:px-6 md:justify-center md:px-10 md:pb-4 lg:px-14 xl:px-20">
-        {/* ----- Desktop: lado a lado ----- */}
-        <div className="about-layout__row hidden w-full grid-cols-[minmax(0,0.88fr)_auto_minmax(0,1.12fr)] items-center md:grid">
-          {/* Esquerda: apresentação + CTAs + redes */}
-          <div className="about-enter__bio flex min-w-0 flex-col justify-center gap-3.5 pr-3 text-left lg:gap-4 lg:pr-4 xl:pr-5">
-            <p className="inline-flex items-center gap-2 text-xs tracking-[0.22em] text-purple-300 uppercase">
-              <span
-                className="h-1.5 w-1.5 shrink-0 rounded-full bg-purple-300"
-                aria-hidden="true"
-              />
-              {CV_STATUS}
-            </p>
+        <div className="about-enter__bio mx-auto flex w-full max-w-3xl flex-col gap-4 text-left md:gap-5">
+          <p className="inline-flex items-center gap-2 text-xs tracking-[0.22em] text-purple-300 uppercase min-[390px]:text-sm">
+            <span
+              className="h-1.5 w-1.5 shrink-0 rounded-full bg-purple-300"
+              aria-hidden="true"
+            />
+            {CV_STATUS}
+          </p>
 
-            <h2 className="font-script text-[clamp(2.1rem,3.4vw,3.1rem)] leading-none text-purple-300">
-              {CV_HEADLINE}
-            </h2>
+          <h2 className="font-script text-[clamp(2rem,8vw,2.75rem)] leading-none text-purple-300 md:text-[clamp(2.1rem,3.4vw,3.1rem)]">
+            {CV_HEADLINE}
+          </h2>
 
-            <div className="flex flex-col gap-2.5 lg:gap-3">
-              {CV_INTRO.map((paragraph) => (
-                <p
-                  key={paragraph.slice(0, 32)}
-                  className="text-pretty text-[clamp(0.95rem,1.45vw,1.12rem)] leading-[1.55] text-neutral-200"
-                >
-                  {avoidOrphan(paragraph)}
-                </p>
-              ))}
-            </div>
-
-            <div>
-              <CurriculumActions
-                contactOpen={contactOpen}
-                onToggleContact={toggleContact}
-              />
-              <CurriculumContacts open={contactOpen} />
-            </div>
-          </div>
-
-          {/* Divisória vertical */}
-          <div
-            className="about-enter__divider about-layout__divider mx-4 min-w-0 self-stretch lg:mx-6 xl:mx-8"
-            aria-hidden="true"
-          />
-
-          {/* Direita: imagem do CV */}
-          <div className="about-enter__facts min-w-0 pl-3 lg:pl-4 xl:pl-5">
-            <CurriculumPreview />
-          </div>
-        </div>
-
-        {/* ----- Mobile: coluna única ----- */}
-        <div className="flex w-full flex-col gap-7 md:hidden">
-          <div className="about-enter__bio flex flex-col gap-4 text-left">
-            <p className="inline-flex items-center gap-2 text-xs tracking-[0.22em] text-purple-300 uppercase min-[390px]:text-sm">
-              <span
-                className="h-1.5 w-1.5 shrink-0 rounded-full bg-purple-300"
-                aria-hidden="true"
-              />
-              {CV_STATUS}
-            </p>
-
-            <h2 className="font-script text-[clamp(2rem,8vw,2.75rem)] leading-none text-purple-300">
-              {CV_HEADLINE}
-            </h2>
-
-            <div className="flex flex-col gap-3">
-              {CV_INTRO.map((paragraph) => (
-                <p
-                  key={paragraph.slice(0, 32)}
-                  className="text-pretty text-[clamp(0.98rem,3.8vw,1.12rem)] leading-[1.65] text-neutral-200"
-                >
-                  {avoidOrphan(paragraph)}
-                </p>
-              ))}
-            </div>
-          </div>
-
-          <div
-            className="about-enter__divider about-layout__divider"
-            aria-hidden="true"
-          />
-
-          <div className="about-enter__facts">
-            <CurriculumPreview />
+          <div className="flex flex-col gap-3 md:gap-2.5 lg:gap-3">
+            {CV_INTRO.map((paragraph) => (
+              <p
+                key={paragraph.slice(0, 32)}
+                className="text-pretty text-[clamp(0.98rem,3.8vw,1.12rem)] leading-[1.65] text-neutral-200 md:text-[clamp(0.95rem,1.45vw,1.12rem)] md:leading-[1.55]"
+              >
+                {avoidOrphan(paragraph)}
+              </p>
+            ))}
           </div>
 
           <div>
