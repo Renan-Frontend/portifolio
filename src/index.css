@@ -903,11 +903,32 @@ body,
   }
 }
 
+/*
+  Sobre Mim: o título decorativo é grande e absoluto.
+  Reserva espaço abaixo dele para o texto não ficar coberto,
+  inclusive em viewports desktop baixas.
+*/
+.about-page .about-layout {
+  padding-top: calc(
+    clamp(3.75rem, 14vw, 5.5rem) + clamp(1.5rem, 2.4vw, 2.25rem)
+  );
+}
+
+@media (min-width: 768px) {
+  .about-page .about-layout {
+    padding-top: clamp(7.25rem, 11vw, 8.75rem);
+  }
+}
+
 @media (max-height: 900px) and (min-width: 768px) {
   .about-layout {
     padding-top: calc(
       clamp(2.5rem, 4.5vw, 3.75rem) + clamp(0.85rem, 1.1vw, 1.35rem)
     );
+  }
+
+  .about-page .about-layout {
+    padding-top: clamp(6.85rem, 10vw, 8.25rem);
   }
 
   .experience-page .about-enter__bio,

@@ -111,10 +111,10 @@ function AboutPage({ onBack, onExperience }: AboutPageProps) {
 
   // ----- interface -----
   return (
-    <main className="about-page relative isolate flex min-h-svh w-full max-w-[100vw] flex-col overflow-x-clip bg-neutral-950 text-white md:h-svh md:max-h-svh md:overflow-hidden">
+    <main className="about-page relative isolate flex min-h-svh w-full max-w-[100vw] flex-col overflow-x-clip bg-neutral-950 text-white md:h-svh md:max-h-svh md:overflow-y-auto">
       {/* Marca d’água */}
       <h1
-        className="about-enter__title font-script pointer-events-none absolute inset-x-0 top-3 z-0 px-4 text-center text-[clamp(2.5rem,11vw,7.5rem)] leading-none whitespace-nowrap text-[#9a92ad] select-none min-[390px]:top-4 md:top-3"
+        className="about-enter__title font-script pointer-events-none absolute inset-x-0 top-3 z-0 px-4 text-center text-[clamp(2.5rem,11vw,7.5rem)] leading-none whitespace-nowrap text-[#9a92ad] select-none min-[390px]:top-4 md:top-3 md:text-[clamp(4.25rem,7.5vw,6.25rem)]"
         aria-hidden="true"
       >
         Sobre&nbsp;Mim
@@ -124,7 +124,7 @@ function AboutPage({ onBack, onExperience }: AboutPageProps) {
         Mobile: coluna única + scroll natural se precisar.
         Desktop: duas colunas, cabe na viewport.
       */}
-      <section className="about-layout relative z-10 mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-start px-5 pb-8 min-[390px]:px-6 md:min-h-0 md:justify-center md:px-10 md:pb-4 lg:px-14 xl:px-20">
+      <section className="about-layout relative z-10 mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-start px-5 pb-8 min-[390px]:px-6 md:min-h-0 md:justify-start md:overflow-y-auto md:px-10 md:pb-4 lg:px-14 xl:px-20">
         <div className="about-layout__row grid w-full grid-cols-1 items-stretch gap-8 md:grid-cols-[minmax(0,48fr)_auto_minmax(0,52fr)] md:items-center md:gap-0">
           {/* ----- Bio ----- */}
           <div className="about-enter__bio flex min-w-0 flex-col justify-center gap-3 md:gap-2 md:pr-2 lg:pr-2.5 xl:pr-3">

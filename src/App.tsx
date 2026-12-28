@@ -659,7 +659,7 @@ function App() {
             </p>
             <a
               href="mailto:renan.naves.frontend@gmail.com"
-              className="mt-1 block text-base break-all transition hover:text-purple-300 min-[390px]:text-lg xl:truncate xl:text-base"
+              className="mt-1 block text-base break-all transition hover:text-purple-300 min-[390px]:text-lg xl:text-base"
             >
               renan.naves.frontend@gmail.com
             </a>
@@ -668,7 +668,7 @@ function App() {
           {/* Celular / WhatsApp */}
           <div className="min-w-0 xl:border-l xl:border-neutral-600 xl:px-8">
             <p className="text-sm tracking-widest text-purple-300 uppercase min-[390px]:text-base">
-              Celular/Whatsapp
+              Celular/WhatsApp
             </p>
             <a
               href="https://wa.me/5562982941455"
@@ -689,7 +689,7 @@ function App() {
               href="https://www.linkedin.com/in/renannavesfrontend"
               target="_blank"
               rel="noreferrer"
-              className="mt-1 block text-base break-all transition hover:text-purple-300 min-[390px]:text-lg xl:truncate xl:text-base"
+              className="mt-1 block text-base break-all transition hover:text-purple-300 min-[390px]:text-lg xl:text-base"
             >
               linkedin.com/in/renannavesfrontend
             </a>
@@ -704,7 +704,7 @@ function App() {
               href="https://github.com/Renan-Frontend"
               target="_blank"
               rel="noreferrer"
-              className="mt-1 block text-base break-all transition hover:text-purple-300 min-[390px]:text-lg xl:truncate xl:text-base"
+              className="mt-1 block text-base break-all transition hover:text-purple-300 min-[390px]:text-lg xl:text-base"
             >
               github.com/Renan-Frontend
             </a>
